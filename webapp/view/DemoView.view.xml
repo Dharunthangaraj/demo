@@ -1,0 +1,37 @@
+<mvc:View
+  controllerName="com.demoproject.demo.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+  xmlns:smartTable="sap.ui.comp.smarttable">
+
+  <Page id="_IDGenPage1" title="Employees (Smart)">
+    <content>
+      <VBox id="_IDGenVBox" class="sapUiMediumMargin">
+
+        <!-- Smart Filter Bar -->
+        <smartFilterBar:SmartFilterBar
+          id="sfb"
+          entitySet="Employees"
+          persistencyKey="sfbEmployees"
+          useDateRangeType="true"
+          enableBasicSearch="true" />
+
+        <!-- Smart Table -->
+        <smartTable:SmartTable
+          id="stEmployees"
+          entitySet="Employees"
+          tableType="Table"
+          useVariantManagement="true"
+          useTablePersonalisation="true"
+          header="Employee Details"
+          persistencyKey="stEmployees"
+          smartFilterId="sfb"
+          enableAutoBinding="true"
+          demandPopin="false">
+        </smartTable:SmartTable>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>
